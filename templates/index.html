@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid Caption Stega</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Hybrid Caption Stega</h1>
+    </header>
+
+    <main>
+        <!-- Section 1: Generate Caption -->
+        <section id="caption-section">
+            <h2>Generate Caption</h2>
+            <form id="caption-form" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="caption-image">Upload Image:</label>
+                    <input type="file" id="caption-image" name="image" accept="image/*" required>
+                    <div id="caption-preview" class="image-preview"></div>
+                </div>
+                <button type="submit" id="generate-caption-btn">Generate Caption</button>
+            </form>
+            
+            <div id="caption-loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Generating caption...</p>
+            </div>
+            
+            <div id="caption-result" class="result" style="display: none;">
+                <label for="caption-textarea">Generated Caption:</label>
+                <textarea id="caption-textarea" placeholder="Caption will appear here..."></textarea>
+                <button type="button" id="use-caption-btn">Use Caption</button>
+            </div>
+        </section>
+
+        <!-- Section 2: Embed & Download -->
+        <section id="embed-section">
+            <h2>Embed & Download</h2>
+            <form id="embed-form" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="embed-image">Upload Image:</label>
+                    <input type="file" id="embed-image" name="image" accept="image/*" required>
+                    <div id="embed-preview" class="image-preview"></div>
+                </div>
+                <div class="form-group">
+                    <label for="secret-message">Secret Message:</label>
+                    <textarea id="secret-message" name="secret" placeholder="Enter your secret message..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="caption-to-use">Caption to Use:</label>
+                    <textarea id="caption-to-use" name="caption" placeholder="Caption will be filled from Section 1..." readonly></textarea>
+                </div>
+                <button type="submit" id="embed-btn">Embed & Download</button>
+            </form>
+            
+            <div id="embed-loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Embedding message...</p>
+            </div>
+            
+            <div id="embed-result" class="result" style="display: none;"></div>
+        </section>
+
+        <!-- Section 3: Decode Image -->
+        <section id="decode-section">
+            <h2>Decode Image</h2>
+            <form id="decode-form" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="decode-image">Upload Encoded Image:</label>
+                    <input type="file" id="decode-image" name="image" accept="image/*" required>
+                    <div id="decode-preview" class="image-preview"></div>
+                </div>
+                <button type="submit" id="decode-btn">Decode</button>
+            </form>
+            
+            <div id="decode-loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Decoding message...</p>
+            </div>
+            
+            <div id="decode-result" class="result" style="display: none;"></div>
+        </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
